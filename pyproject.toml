@@ -8,7 +8,7 @@ name = "csoai-scitt-ts"
 version = "0.1.0"
 description = "Minimal SCITT Transparency Service for CSOAI measurement cards — registers cards as SCITT Signed Statements with RFC 9162 Merkle receipts."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "CSOAI LTD" }]
 keywords = ["scitt", "cose", "transparency", "csoai", "measurement", "merkle", "rfc9943", "rfc9162"]

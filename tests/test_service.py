@@ -11,11 +11,9 @@ Tests cover:
 """
 from __future__ import annotations
 
-import base64
 import hashlib
 import json
 import threading
-import time
 from http.server import HTTPServer
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
@@ -31,7 +29,6 @@ from scitt_cose import (
     consistency_proof,
     verify_consistency,
     parse_signed_statement,
-    leaf_hash,
 )
 
 from csoai_scitt_ts.statement import (
@@ -42,8 +39,6 @@ from csoai_scitt_ts.statement import (
 )
 from csoai_scitt_ts.service import TransparencyService
 from csoai_scitt_ts.receipt import (
-    make_receipt,
-    check_receipt,
     make_transparent_statement,
     get_receipts_from_statement,
 )
@@ -359,7 +354,7 @@ class TestReceiptVerification:
 class TestTransparentStatement:
     def test_attach_and_extract(self, ts, sample_card, issuer_key, log_key):
         issuer_priv, _ = issuer_key
-        _, log_pub = log_key
+        _, _log_pub = log_key
 
         stmt = card_to_signed_statement(sample_card, private_key_pem=issuer_priv)
         result = ts.register(stmt)
@@ -389,12 +384,11 @@ class TestMerkleConsistency:
         issuer_priv, _ = issuer_key
 
         # Register 4 entries
-        entries = []
         for i in range(4):
             card = {"card_id": f"CARD-{i:04d}", "score": i * 0.25}
             stmt = card_to_signed_statement(card, private_key_pem=issuer_priv)
-            r = ts.register(stmt)
-            entries.append(stmt)
+            ts.register(stmt)
+            _ = stmt  # noqa: used implicitly via ts.register side effect
 
         entry_hex_list = ts.get_all_entry_hex_list()
 
@@ -409,7 +403,6 @@ class TestMerkleConsistency:
         """Verify an inclusion proof using the raw Merkle primitives."""
         issuer_priv, _ = issuer_key
 
-        entries = []
         for i in range(3):
             card = {"card_id": f"CARD-{i:04d}", "value": i}
             stmt = card_to_signed_statement(card, private_key_pem=issuer_priv)

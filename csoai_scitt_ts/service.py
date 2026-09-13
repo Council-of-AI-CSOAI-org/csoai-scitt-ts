@@ -21,7 +21,6 @@ Key design properties:
 from __future__ import annotations
 
 import hashlib
-import json
 import sqlite3
 import threading
 import time
@@ -29,15 +28,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Union
 
-import cbor2
-from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.hazmat.primitives import serialization
 
 from scitt_cose import (
     build_receipt,
     merkle_root,
-    inclusion_proof,
-    leaf_hash,
 )
 
 PemLike = Union[bytes, str]
@@ -165,7 +160,6 @@ class TransparencyService:
 
         # Generate inclusion proof (outside the lock — read-only over immutable entries).
         leaf_index = new_size - 1  # 0-based
-        audit_path = inclusion_proof(entry_hex_list, leaf_index)
 
         # Mint COSE Receipt.
         receipt = build_receipt(
