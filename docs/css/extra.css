@@ -1,0 +1,87 @@
+/* Extra CSS for csoai-scitt-ts docs */
+
+:root {
+  --md-primary-fg-color: #4f46e5;
+  --md-primary-fg-color--light: #6366f1;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h1 {
+  font-size: 2.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.md-typeset h2 {
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.md-typeset code {
+  background: rgba(99, 102, 241, 0.08);
+  border-radius: 0.25rem;
+  padding: 0.1em 0.3em;
+  font-size: 0.85em;
+}
+
+[data-md-color-scheme="slate"] .md-typeset code {
+  background: rgba(165, 180, 252, 0.12);
+}
+
+.md-typeset pre > code {
+  background: transparent;
+  padding: 0;
+}
+
+.md-typeset pre {
+  border-radius: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+[data-md-color-scheme="slate"] .md-typeset pre {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.md-content .md-typeset table:not([class]) {
+  border-radius: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.md-typeset table:not([class]) th {
+  background: rgba(99, 102, 241, 0.05);
+  font-weight: 600;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.md-typeset .admonition {
+  border-radius: 0.5rem;
+}
+
+.md-typeset code.codehilite,
+.md-typeset pre.codehilite {
+  background: #1e1e2e;
+  color: #cdd6f4;
+}
+
+[data-md-color-scheme="default"] .md-typeset code.codehilite,
+[data-md-color-scheme="default"] .md-typeset pre.codehilite {
+  background: #f6f8fa;
+  color: #24292e;
+}
+
+.md-typeset .tabbed-labels {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}

@@ -1,0 +1,105 @@
+site_name: CSOAI SCITT Transparency Service
+site_description: SCITT Transparency Service (RFC 9943) for CSOAI measurement cards — append-only Merkle log, COSE receipts, offline-verifiable
+site_url: https://csoai-scitt-ts.readthedocs.io
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - search.share
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+repo_name: CSOAI-ORG/csoai-scitt-ts
+repo_url: https://github.com/CSOAI-ORG/csoai-scitt-ts
+edit_uri: edit/main/docs/
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+    - Concepts: getting-started/concepts.md
+  - Guide:
+    - Architecture: guide/architecture.md
+    - Statements: guide/statements.md
+    - Registration: guide/registration.md
+    - Receipts: guide/receipts.md
+    - Verification: guide/verification.md
+  - API Reference:
+    - Statement: api/statement.md
+    - Service: api/service.md
+    - Receipt: api/receipt.md
+    - Verify: api/verify.md
+  - Standards:
+    - RFC 9943: standards/rfc9943.md
+    - RFC 9052 COSE: standards/rfc9052.md
+    - RFC 9162 Merkle: standards/rfc9162.md
+  - Examples:
+    - Programmatic: examples/programmatic.md
+    - HTTP API: examples/http-api.md
+    - Integration: examples/integration.md
+  - About:
+    - License: about/license.md
+    - Changelog: about/changelog.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.smartsymbols
+  - pymdownx.caret
+  - pymdownx.tilde
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/CSOAI-ORG
+    - icon: fontawesome/solid/globe
+      link: https://councilof.ai
+
+extra_css:
+  - css/extra.css

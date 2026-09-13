@@ -24,7 +24,18 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0"]
+dev = [
+    "pytest>=7.0",
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+    "pymdown-extensions>=10.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/CSOAI-ORG/csoai-scitt-ts"
+Documentation = "https://csoai-ORG.github.io/csoai-scitt-ts/"
+Repository = "https://github.com/CSOAI-ORG/csoai-scitt-ts"
+Issues = "https://github.com/CSOAI-ORG/csoai-scitt-ts/issues"
 
 [project.scripts]
 csoai-scitt-ts = "csoai_scitt_ts.cli:main"
