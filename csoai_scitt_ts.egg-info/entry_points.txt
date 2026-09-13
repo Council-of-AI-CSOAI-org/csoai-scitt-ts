@@ -1,0 +1,2 @@
+[console_scripts]
+csoai-scitt-ts = csoai_scitt_ts.cli:main

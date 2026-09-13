@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+csoai_scitt_ts/__init__.py
+csoai_scitt_ts/api.py
+csoai_scitt_ts/cli.py
+csoai_scitt_ts/receipt.py
+csoai_scitt_ts/service.py
+csoai_scitt_ts/statement.py
+csoai_scitt_ts/verify.py
+csoai_scitt_ts.egg-info/PKG-INFO
+csoai_scitt_ts.egg-info/SOURCES.txt
+csoai_scitt_ts.egg-info/dependency_links.txt
+csoai_scitt_ts.egg-info/entry_points.txt
+csoai_scitt_ts.egg-info/requires.txt
+csoai_scitt_ts.egg-info/top_level.txt
+tests/test_service.py
