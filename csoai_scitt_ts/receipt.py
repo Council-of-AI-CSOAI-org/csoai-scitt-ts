@@ -14,7 +14,6 @@ the leaf entry hex, and the log's public key.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import Union
 
 from scitt_cose import (
@@ -23,8 +22,6 @@ from scitt_cose import (
     ReceiptResult,
     attach_receipts,
     extract_receipts,
-    merkle_root,
-    inclusion_proof,
 )
 
 PemLike = Union[bytes, str]
