@@ -11,17 +11,21 @@ SCITT+COSE substrate).
 """
 from __future__ import annotations
 
-from .service import TransparencyService, RegistrationResult
+from .receipt import get_receipts_from_statement, make_transparent_statement
+from .service import RegistrationResult, TransparencyService
 from .statement import (
-    card_to_signed_statement,
-    parse_card_statement,
+    CSOAI_CONTENT_TYPE,
+    CSOAI_ISSUER,
     canonical_card_bytes,
     card_subject,
-    CSOAI_ISSUER,
-    CSOAI_CONTENT_TYPE,
+    card_to_signed_statement,
+    parse_card_statement,
 )
-from .receipt import make_transparent_statement, get_receipts_from_statement
-from .verify import verify_csoai_receipt, verify_transparent_statement, VerificationResult
+from .verify import (
+    VerificationResult,
+    verify_csoai_receipt,
+    verify_transparent_statement,
+)
 
 __version__ = "0.1.0"
 

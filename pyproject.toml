@@ -45,3 +45,13 @@ packages = ["csoai_scitt_ts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "UP007",  # `X | Y` for type annotations — existing code uses Optional/Union
+    "E501",   # Line too long — preserve existing formatting
+]

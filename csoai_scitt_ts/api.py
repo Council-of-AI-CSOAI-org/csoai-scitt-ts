@@ -16,7 +16,7 @@ from __future__ import annotations
 import base64
 import json
 import re
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any
 
 from .service import TransparencyService
@@ -150,8 +150,8 @@ def run_server(
     (for demo/testing purposes).
     """
     if log_private_key_pem is None:
-        from cryptography.hazmat.primitives.asymmetric import ed25519
         from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import ed25519
         sk = ed25519.Ed25519PrivateKey.generate()
         log_private_key_pem = sk.private_bytes(
             serialization.Encoding.PEM,

@@ -29,7 +29,6 @@ from pathlib import Path
 from typing import Union
 
 from cryptography.hazmat.primitives import serialization
-
 from scitt_cose import (
     build_receipt,
     merkle_root,

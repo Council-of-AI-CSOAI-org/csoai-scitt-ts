@@ -17,11 +17,11 @@ from __future__ import annotations
 from typing import Union
 
 from scitt_cose import (
-    build_receipt,
-    verify_receipt,
     ReceiptResult,
     attach_receipts,
+    build_receipt,
     extract_receipts,
+    verify_receipt,
 )
 
 PemLike = Union[bytes, str]

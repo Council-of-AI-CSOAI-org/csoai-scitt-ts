@@ -15,36 +15,34 @@ import hashlib
 import json
 import threading
 from http.server import HTTPServer
-from urllib.request import Request, urlopen
 from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 import pytest
-from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.hazmat.primitives import serialization
-
+from cryptography.hazmat.primitives.asymmetric import ed25519
 from scitt_cose import (
-    merkle_root,
-    inclusion_proof,
-    verify_inclusion,
     consistency_proof,
-    verify_consistency,
+    inclusion_proof,
+    merkle_root,
     parse_signed_statement,
+    verify_consistency,
+    verify_inclusion,
 )
 
+from csoai_scitt_ts.api import create_app
+from csoai_scitt_ts.receipt import (
+    get_receipts_from_statement,
+    make_transparent_statement,
+)
+from csoai_scitt_ts.service import TransparencyService
 from csoai_scitt_ts.statement import (
     canonical_card_bytes,
     card_subject,
     card_to_signed_statement,
     parse_card_statement,
 )
-from csoai_scitt_ts.service import TransparencyService
-from csoai_scitt_ts.receipt import (
-    make_transparent_statement,
-    get_receipts_from_statement,
-)
 from csoai_scitt_ts.verify import verify_csoai_receipt
-from csoai_scitt_ts.api import create_app
-
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -388,7 +386,7 @@ class TestMerkleConsistency:
             card = {"card_id": f"CARD-{i:04d}", "score": i * 0.25}
             stmt = card_to_signed_statement(card, private_key_pem=issuer_priv)
             ts.register(stmt)
-            _ = stmt  # noqa: used implicitly via ts.register side effect
+            _ = stmt  # noqa: F841
 
         entry_hex_list = ts.get_all_entry_hex_list()
 

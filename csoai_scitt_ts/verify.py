@@ -15,10 +15,12 @@ from dataclasses import dataclass, field
 from typing import Union
 
 from scitt_cose import (
-    verify_receipt as _verify_receipt,
-    parse_signed_statement,
-    extract_receipts,
     ReceiptResult,
+    extract_receipts,
+    parse_signed_statement,
+)
+from scitt_cose import (
+    verify_receipt as _verify_receipt,
 )
 
 PemLike = Union[bytes, str]
