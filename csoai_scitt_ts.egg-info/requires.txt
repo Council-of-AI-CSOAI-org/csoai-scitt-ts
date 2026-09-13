@@ -1,6 +1,0 @@
-cbor2>=5.5
-cryptography>=42.0
-scitt-cose>=0.3.0
-
-[dev]
-pytest>=7.0
