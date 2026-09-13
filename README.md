@@ -1,5 +1,10 @@
 # csoai-scitt-ts
 
+[![CI](https://github.com/CSOAI-ORG/csoai-scitt-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/CSOAI-ORG/csoai-scitt-ts/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![PyPI](https://img.shields.io/pypi/v/csoai-scitt-ts.svg)](https://pypi.org/project/csoai-scitt-ts/)
+
 Minimal **SCITT Transparency Service** for CSOAI measurement cards.
 
 Registers CSOAI measurement cards as [SCITT](https://datatracker.ietf.org/wg/scitt/documents/) **Signed Statements** (RFC 9943) backed by an append-only RFC 9162 Merkle transparency log. Issues **COSE Receipts** (RFC 9052) with inclusion proofs that are verifiable offline.
